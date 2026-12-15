@@ -4,309 +4,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EasyTools — Des outils simples au quotidien</title>
+<title>EasyTools - Tes outils d'organisation</title>
 
 <style>
-:root{
-  --green:#198754;
-  --dark:#126b42;
-  --mint:#eaf7ef;
-  --bg:#f7faf8;
-  --ink:#17231c;
-  --muted:#6b786f;
-  --line:#e4ece6;
+* {
+  box-sizing: border-box;
 }
 
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:Arial,sans-serif;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f5fb;
+  color: #20243a;
 }
 
-header{
-  background:white;
-  border-bottom:1px solid var(--line);
+header {
+  background: #202b52;
+  color: white;
+  padding: 28px 15px;
+  text-align: center;
 }
 
-.nav{
-  max-width:1050px;
-  margin:auto;
-  padding:20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+header h1 {
+  margin: 0;
+  font-size: 34px;
 }
 
-.logo{
-  font-size:25px;
-  font-weight:bold;
+header p {
+  margin-bottom: 0;
+  color: #dce3ff;
 }
 
-.logo span{color:var(--green)}
-
-main{
-  max-width:950px;
-  margin:40px auto;
-  padding:0 20px 50px;
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 15px;
+  background: white;
 }
 
-.intro{text-align:center;margin-bottom:30px}
-
-h1{font-size:38px;margin-bottom:10px}
-
-.intro p,.muted{color:var(--muted)}
-
-.tabs{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
-  margin-bottom:20px;
+nav button {
+  background: #e8ecf8;
+  color: #202b52;
 }
 
-.tab{
-  padding:14px 8px;
-  border:1px solid var(--line);
-  background:white;
-  border-radius:12px;
-  font-weight:bold;
-  cursor:pointer;
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 11px 17px;
+  background: #5268df;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-.tab.active{
-  background:var(--mint);
-  color:var(--dark);
-  border-color:#b9dfc5;
+button:hover {
+  opacity: .85;
 }
 
-.panel{
-  display:none;
-  background:white;
-  padding:25px;
-  border:1px solid var(--line);
-  border-radius:18px;
+main {
+  max-width: 1000px;
+  margin: 25px auto;
+  padding: 0 15px;
 }
 
-.panel.active{display:block}
-
-.panel h2{margin-top:0}
-
-.fields{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:15px;
+.section {
+  display: none;
 }
 
-.field.full{grid-column:1/-1}
-
-label{
-  display:block;
-  font-weight:bold;
-  margin-bottom:7px;
-  font-size:14px;
+.section.active {
+  display: block;
 }
 
-input{
-  width:100%;
-  padding:12px;
-  border:1px solid #dce6de;
-  border-radius:9px;
-  font-size:16px;
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 14px #18254a12;
 }
 
-.primary,.shop-button{
-  background:var(--green);
-  color:white;
-  border:0;
-  padding:12px 17px;
-  border-radius:9px;
-  font-weight:bold;
-  cursor:pointer;
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 14px;
+  border: 1px solid #ccd2e3;
+  border-radius: 8px;
+  font-size: 16px;
 }
 
-.primary:hover,.shop-button:hover{background:var(--dark)}
-
-.result{
-  display:none;
-  margin-top:18px;
-  background:var(--mint);
-  color:var(--dark);
-  border-radius:12px;
-  padding:16px;
+.result {
+  background: #eef1ff;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-weight: bold;
 }
 
-.result.show{display:block}
-
-.result strong{
-  display:block;
-  font-size:24px;
-  margin-top:5px;
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
 }
 
-.task-entry{
-  display:flex;
-  gap:10px;
+.product {
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 3px 14px #18254a12;
 }
 
-.task-entry input{flex:1}
-
-.tasks{
-  padding:0;
-  list-style:none;
+.product h3 {
+  min-height: 45px;
 }
 
-.tasks li{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:12px 0;
-  border-bottom:1px solid var(--line);
+.price {
+  color: #5268df;
+  font-size: 25px;
+  font-weight: bold;
 }
 
-.tasks input{width:18px}
-
-.tasks .done span{
-  text-decoration:line-through;
-  color:#89958d;
+.premium {
+  border: 2px solid #e6b83d;
 }
 
-.remove{
-  margin-left:auto;
-  border:0;
-  background:none;
-  cursor:pointer;
-  font-size:20px;
+#paymentPage {
+  display: none;
 }
 
-.shop-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:16px;
+.payment-box {
+  max-width: 500px;
+  margin: 35px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 3px 18px #18254a20;
 }
 
-.product-card{
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:20px;
-  display:flex;
-  flex-direction:column;
-  background:white;
+.payment-box button {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
 }
 
-.product-icon{
-  font-size:30px;
-  margin-bottom:10px;
+.secondary {
+  background: #e8ecf8;
+  color: #202b52;
 }
 
-.product-card h3{margin:0 0 8px}
-
-.product-card p{
-  color:var(--muted);
-  font-size:14px;
-  flex:1;
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #eee;
 }
 
-.product-price{
-  color:var(--dark);
-  font-size:23px;
-  font-weight:bold;
-  margin:12px 0;
+.task input {
+  width: auto;
+  margin: 0;
 }
 
-.premium-card{
-  border:2px solid #d5bd70;
-  background:#fffdf5;
-}
-
-.premium-card .product-price{color:#987316}
-
-.premium-card .shop-button{background:#a9811e}
-
-.premium-label{
-  color:#806315;
-  background:#fff2c9;
-  border-radius:20px;
-  padding:5px 10px;
-  font-size:12px;
-  font-weight:bold;
-  width:max-content;
-  margin-bottom:12px;
-}
-
-.shop-button{width:100%}
-
-.notice{
-  margin-top:20px;
-  padding:15px;
-  background:var(--bg);
-  border:1px solid var(--line);
-  border-radius:12px;
-  color:var(--muted);
-  font-size:13px;
-}
-
-#payment-page{
-  display:none;
-  max-width:550px;
-  margin:30px auto;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:25px;
-  text-align:center;
-}
-
-.payment-option{
-  display:block;
-  width:100%;
-  margin:12px 0;
-  padding:16px;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:10px;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.payment-option:hover{background:var(--mint)}
-
-.payment-price{
-  font-size:32px;
-  font-weight:bold;
-  color:var(--green);
-}
-
-#payment-message{
-  margin-top:18px;
-  color:var(--muted);
-  font-size:14px;
-}
-
-.back-button{
-  margin-top:15px;
-  padding:10px 18px;
-  border:0;
-  border-radius:8px;
-  cursor:pointer;
-}
-
-footer{
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-  padding:20px;
-}
-
-@media(max-width:600px){
-  .tabs{gap:5px}
-  .tab{font-size:12px;padding:12px 3px}
-  .shop-grid,.fields{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  .task-entry{flex-direction:column}
-  h1{font-size:30px}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
 }
 </style>
 </head>
@@ -314,377 +179,264 @@ footer{
 <body>
 
 <header>
-  <div class="nav">
-    <div class="logo">Easy<span>Tools</span></div>
-    <div class="muted">Tes outils du quotidien</div>
-  </div>
+  <h1>EasyTools</h1>
+  <p>Tous tes outils pour mieux t'organiser !</p>
 </header>
+
+<nav>
+  <button onclick="showSection('accueil')">Accueil</button>
+  <button onclick="showSection('budget')">Budget</button>
+  <button onclick="showSection('planning')">Planning</button>
+  <button onclick="showSection('prix')">Calculateur</button>
+  <button onclick="showSection('boutique')">Boutique</button>
+</nav>
 
 <main>
 
-<section class="intro">
-  <h1>Bienvenue sur EasyTools</h1>
-  <p>Des outils simples pour mieux organiser ton quotidien.</p>
+<section id="accueil" class="section active">
+  <div class="card">
+    <h2>Bienvenue sur EasyTools !</h2>
+    <p>Découvre tes outils pour gérer ton budget, organiser ta semaine et suivre tes objectifs.</p>
+    <button onclick="showSection('boutique')">Découvrir la boutique</button>
+  </div>
 </section>
 
-<nav class="tabs" id="main-tabs">
-  <button class="tab active" data-tab="budget">💶 Budget</button>
-  <button class="tab" data-tab="planning">🗓️ Planning</button>
-  <button class="tab" data-tab="prix">🏷️ Prix</button>
-  <button class="tab" data-tab="boutique">🛍️ Boutique</button>
-</nav>
+<section id="budget" class="section">
+  <div class="card">
+    <h2>Calculateur de budget</h2>
 
-<!-- BUDGET -->
+    <label>Revenus (€)</label>
+    <input type="number" id="revenus" placeholder="Ex : 1500">
 
-<section class="panel active" id="budget">
-  <h2>💶 Calculateur de budget</h2>
-  <p class="muted">Calcule ce qu'il te reste après tes dépenses.</p>
+    <label>Dépenses (€)</label>
+    <input type="number" id="depenses" placeholder="Ex : 800">
 
-  <div class="fields">
-    <div class="field">
-      <label for="income">Budget disponible (€)</label>
-      <input id="income" type="number" min="0" step="0.01">
-    </div>
+    <button onclick="calculerBudget()">Calculer</button>
 
-    <div class="field">
-      <label for="expenses">Dépenses (€)</label>
-      <input id="expenses" type="number" min="0" step="0.01">
-    </div>
-
-    <div class="field full">
-      <label for="saving">Épargne souhaitée (€)</label>
-      <input id="saving" type="number" min="0" step="0.01" value="0">
+    <div id="resultatBudget" class="result">
+      Ton résultat apparaîtra ici.
     </div>
   </div>
-
-  <button class="primary" onclick="calculateBudget()">Calculer</button>
-  <div class="result" id="budgetResult"></div>
 </section>
 
-<!-- PLANNING -->
+<section id="planning" class="section">
+  <div class="card">
+    <h2>Mon planning</h2>
+    <p>Ajoute les tâches que tu dois réaliser.</p>
 
-<section class="panel" id="planning">
-  <h2>🗓️ Mon planning</h2>
-  <p class="muted">Ajoute et coche tes tâches.</p>
+    <input id="nouvelleTache" placeholder="Nouvelle tâche">
 
-  <div class="task-entry">
-    <input id="taskInput" maxlength="100" placeholder="Écris une tâche...">
-    <button class="primary" onclick="addTask()">Ajouter</button>
+    <button onclick="ajouterTache()">Ajouter</button>
+
+    <div id="listeTaches"></div>
   </div>
-
-  <ul class="tasks" id="taskList"></ul>
-  <p class="muted" id="emptyTasks">Aucune tâche pour le moment.</p>
 </section>
 
-<!-- PRIX -->
+<section id="prix" class="section">
+  <div class="card">
+    <h2>Calculateur de prix</h2>
 
-<section class="panel" id="prix">
-  <h2>🏷️ Calculateur de prix</h2>
-  <p class="muted">Calcule un prix avec une marge ajoutée.</p>
+    <label>Prix unitaire (€)</label>
+    <input type="number" id="prixUnitaire" placeholder="Ex : 12">
 
-  <div class="fields">
-    <div class="field">
-      <label for="cost">Coût de départ (€)</label>
-      <input id="cost" type="number" min="0" step="0.01">
-    </div>
+    <label>Quantité</label>
+    <input type="number" id="quantite" placeholder="Ex : 3">
 
-    <div class="field">
-      <label for="margin">Marge ajoutée (%)</label>
-      <input id="margin" type="number" min="0" step="0.1">
+    <button onclick="calculerPrix()">Calculer le total</button>
+
+    <div id="resultatPrix" class="result">
+      Le total apparaîtra ici.
     </div>
   </div>
-
-  <button class="primary" onclick="calculatePrice()">Calculer le prix</button>
-  <div class="result" id="priceResult"></div>
 </section>
 
-<!-- BOUTIQUE -->
+<section id="boutique" class="section">
+  <div class="card">
+    <h2>La boutique EasyTools</h2>
+    <p>Choisis le modèle qui te convient.</p>
+  </div>
 
-<section class="panel" id="boutique">
-  <h2>🛍️ Boutique EasyTools</h2>
-  <p class="muted">Découvre tous nos modèles et notre abonnement Premium.</p>
+  <div class="product-grid">
 
-  <div class="shop-grid">
-
-    <article class="product-card">
-      <div class="product-icon">📊</div>
+    <div class="product">
       <h3>Modèle budget mensuel</h3>
-      <p>Un modèle pour suivre tes revenus et dépenses chaque mois.</p>
-      <div class="product-price">2,00 €</div>
-      <button class="shop-button" onclick="productNotice('Modèle budget mensuel', '2,00 €')">Découvrir</button>
-    </article>
+      <p>Organise ton budget chaque mois.</p>
+      <div class="price">2 €</div>
+      <button onclick="ouvrirPaiement('Modèle budget mensuel', 2, false)">
+        Acheter
+      </button>
+    </div>
 
-    <article class="product-card">
-      <div class="product-icon">📅</div>
+    <div class="product">
       <h3>Planning de la semaine</h3>
-      <p>Un modèle pour organiser tes journées et tes tâches.</p>
-      <div class="product-price">2,00 €</div>
-      <button class="shop-button" onclick="productNotice('Planning de la semaine', '2,00 €')">Découvrir</button>
-    </article>
+      <p>Organise tes tâches de la semaine.</p>
+      <div class="price">2 €</div>
+      <button onclick="ouvrirPaiement('Planning de la semaine', 2, false)">
+        Acheter
+      </button>
+    </div>
 
-    <article class="product-card">
-      <div class="product-icon">🎯</div>
+    <div class="product">
       <h3>Suivi des objectifs</h3>
-      <p>Un modèle pour noter tes objectifs et suivre tes progrès.</p>
-      <div class="product-price">3,00 €</div>
-      <button class="shop-button" onclick="productNotice('Suivi des objectifs', '3,00 €')">Découvrir</button>
-    </article>
+      <p>Garde une trace de tes objectifs.</p>
+      <div class="price">3 €</div>
+      <button onclick="ouvrirPaiement('Suivi des objectifs', 3, false)">
+        Acheter
+      </button>
+    </div>
 
-    <article class="product-card">
-      <div class="product-icon">✨</div>
+    <div class="product">
       <h3>Pack organisation</h3>
-      <p>Un ensemble de modèles pour organiser tes projets.</p>
-      <div class="product-price">3,00 €</div>
-      <button class="shop-button" onclick="productNotice('Pack organisation', '3,00 €')">Découvrir</button>
-    </article>
+      <p>Regroupe tes outils d'organisation.</p>
+      <div class="price">3 €</div>
+      <button onclick="ouvrirPaiement('Pack organisation', 3, false)">
+        Acheter
+      </button>
+    </div>
 
-    <article class="product-card premium-card">
-      <div class="premium-label">⭐ OFFRE PREMIUM</div>
-      <div class="product-icon">👑</div>
+    <div class="product premium">
       <h3>EasyTools Premium</h3>
-      <p>Un abonnement donnant accès à toutes les fonctionnalités et à tous les modèles EasyTools.</p>
-      <div class="product-price">10,00 € / mois</div>
-      <button class="shop-button" onclick="openPayment()">Découvrir Premium</button>
-    </article>
+      <p>Accède à l'offre Premium pour 10 € par mois.</p>
+      <div class="price">10 €/mois</div>
+      <button onclick="ouvrirPaiement('EasyTools Premium', 10, true)">
+        S'abonner
+      </button>
+    </div>
 
-  </div>
-
-  <div class="notice">
-    La boutique est en préparation. Les produits et l'abonnement sont présentés à titre de démonstration. Les paiements et téléchargements ne sont pas encore activés.
   </div>
 </section>
 
-<!-- PAGE DE PAIEMENT DEMO -->
+<section id="paymentPage">
+  <div class="payment-box">
+    <h2>Paiement EasyTools</h2>
+    <h3 id="paymentName"></h3>
+    <div class="price" id="paymentPrice"></div>
 
-<section id="payment-page">
-  <h2>👑 EasyTools Premium</h2>
-  <p>Accède à toutes les fonctionnalités EasyTools.</p>
+    <p>Choisis ton moyen de paiement :</p>
 
-  <div class="payment-price">10,00 € / mois</div>
+    <button onclick="paiementDemo('PayPal')">
+      PayPal
+    </button>
 
-  <p>Choisis ton moyen de paiement :</p>
+    <button onclick="paiementDemo('Carte bancaire')">
+      Carte bancaire
+    </button>
 
-  <button class="payment-option" onclick="paymentDemo('Carte bancaire')">
-    💳 Carte bancaire
-  </button>
+    <div id="paymentMessage" class="result" style="display:none;"></div>
 
-  <button class="payment-option" onclick="paymentDemo('PayPal')">
-    🅿️ PayPal
-  </button>
-
-  <div id="payment-message">
-    Aucun paiement n'est actuellement activé.
+    <button class="secondary" onclick="fermerPaiement()">
+      Retour à la boutique
+    </button>
   </div>
-
-  <button class="back-button" onclick="closePayment()">← Retour à la boutique</button>
 </section>
 
 </main>
 
 <footer>
-  EasyTools · Des outils simples au quotidien.
+  © 2026 EasyTools - Tous droits réservés
 </footer>
 
 <script>
+let produitChoisi = "";
+let prixChoisi = 0;
+let estAbonnement = false;
 
-// NAVIGATION
+function showSection(id) {
+  document.getElementById("paymentPage").style.display = "none";
 
-document.querySelectorAll('.tab').forEach(button=>{
-  button.addEventListener('click',()=>{
-    document.querySelectorAll('.tab').forEach(tab=>{
-      tab.classList.toggle('active',tab===button);
-    });
-
-    document.querySelectorAll('.panel').forEach(panel=>{
-      panel.classList.toggle('active',panel.id===button.dataset.tab);
-    });
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.remove("active");
   });
-});
 
-// FORMAT EURO
-
-function euro(value){
-  return new Intl.NumberFormat('fr-FR',{
-    style:'currency',
-    currency:'EUR'
-  }).format(value);
+  document.getElementById(id).classList.add("active");
 }
 
-function showResult(id,message){
-  const element=document.getElementById(id);
-  element.innerHTML=message;
-  element.classList.add('show');
+function calculerBudget() {
+  const revenus = Number(document.getElementById("revenus").value);
+  const depenses = Number(document.getElementById("depenses").value);
+
+  const resultat = revenus - depenses;
+
+  document.getElementById("resultatBudget").textContent =
+    "Ton solde : " + resultat.toFixed(2) + " €";
 }
 
-// BUDGET
+function ajouterTache() {
+  const champ = document.getElementById("nouvelleTache");
+  const texte = champ.value.trim();
 
-function calculateBudget(){
-  const incomeInput=document.getElementById('income').value;
-  const expensesInput=document.getElementById('expenses').value;
-  const savingInput=document.getElementById('saving').value;
-
-  const income=Number(incomeInput);
-  const expenses=Number(expensesInput);
-  const saving=Number(savingInput);
-
-  if(
-    incomeInput===''||
-    expensesInput===''||
-    !Number.isFinite(income)||
-    !Number.isFinite(expenses)||
-    !Number.isFinite(saving)||
-    income<0||expenses<0||saving<0
-  ){
-    showResult('budgetResult','Vérifie les montants saisis.');
+  if (!texte) {
+    alert("Écris une tâche avant de l'ajouter.");
     return;
   }
 
-  const remaining=income-expenses-saving;
+  const ligne = document.createElement("div");
+  ligne.className = "task";
 
-  if(remaining>=0){
-    showResult('budgetResult',
-      'Il te restera :<strong>'+euro(remaining)+'</strong>'
-    );
-  }else{
-    showResult('budgetResult',
-      'Il manque :<strong>'+euro(Math.abs(remaining))+'</strong>'
-    );
-  }
-}
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
 
-// PLANNING
+  const label = document.createElement("span");
+  label.textContent = texte;
 
-let tasks=[];
-
-function renderTasks(){
-  const list=document.getElementById('taskList');
-  list.innerHTML='';
-
-  tasks.forEach((task,index)=>{
-    const li=document.createElement('li');
-
-    if(task.done)li.classList.add('done');
-
-    const checkbox=document.createElement('input');
-    checkbox.type='checkbox';
-    checkbox.checked=task.done;
-
-    checkbox.addEventListener('change',()=>{
-      tasks[index].done=checkbox.checked;
-      renderTasks();
-    });
-
-    const text=document.createElement('span');
-    text.textContent=task.text;
-
-    const remove=document.createElement('button');
-    remove.className='remove';
-    remove.textContent='×';
-    remove.setAttribute('aria-label','Supprimer la tâche');
-
-    remove.addEventListener('click',()=>{
-      tasks.splice(index,1);
-      renderTasks();
-    });
-
-    li.append(checkbox,text,remove);
-    list.appendChild(li);
+  checkbox.addEventListener("change", () => {
+    label.style.textDecoration =
+      checkbox.checked ? "line-through" : "none";
   });
 
-  document.getElementById('emptyTasks').style.display=
-    tasks.length?'none':'block';
+  ligne.appendChild(checkbox);
+  ligne.appendChild(label);
+
+  document.getElementById("listeTaches").appendChild(ligne);
+  champ.value = "";
 }
 
-function addTask(){
-  const input=document.getElementById('taskInput');
-  const text=input.value.trim();
+function calculerPrix() {
+  const prix = Number(document.getElementById("prixUnitaire").value);
+  const quantite = Number(document.getElementById("quantite").value);
 
-  if(!text)return;
+  const total = prix * quantite;
 
-  tasks.push({text:text,done:false});
-  input.value='';
-  renderTasks();
-  input.focus();
+  document.getElementById("resultatPrix").textContent =
+    "Total : " + total.toFixed(2) + " €";
 }
 
-document.getElementById('taskInput').addEventListener('keydown',event=>{
-  if(event.key==='Enter')addTask();
-});
+function ouvrirPaiement(nom, prix, abonnement) {
+  produitChoisi = nom;
+  prixChoisi = prix;
+  estAbonnement = abonnement;
 
-// CALCULATEUR DE PRIX
-
-function calculatePrice(){
-  const costInput=document.getElementById('cost').value;
-  const marginInput=document.getElementById('margin').value;
-
-  const cost=Number(costInput);
-  const margin=Number(marginInput);
-
-  if(
-    costInput===''||marginInput===''||
-    !Number.isFinite(cost)||!Number.isFinite(margin)||
-    cost<0||margin<0
-  ){
-    showResult('priceResult','Vérifie les valeurs saisies.');
-    return;
-  }
-
-  const price=cost*(1+margin/100);
-
-  showResult('priceResult',
-    'Prix estimé :<strong>'+euro(price)+'</strong>'
-  );
-}
-
-// PRODUITS
-
-function productNotice(name,price){
-  alert(
-    name+' — '+price+
-    '\n\nCe produit est en préparation. '+
-    'Le paiement et le téléchargement ne sont pas encore activés.'
-  );
-}
-
-// PAGE DE PAIEMENT
-
-function openPayment(){
-  document.querySelectorAll('.panel').forEach(panel=>{
-    panel.style.display='none';
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.remove("active");
   });
 
-  document.getElementById('main-tabs').style.display='none';
-  document.getElementById('payment-page').style.display='block';
-  document.getElementById('payment-message').textContent=
-    'Aucun paiement n’est actuellement activé.';
-  window.scrollTo(0,0);
+  document.getElementById("paymentPage").style.display = "block";
+
+  document.getElementById("paymentName").textContent = nom;
+
+  document.getElementById("paymentPrice").textContent =
+    abonnement ? prix + " €/mois" : prix + " €";
+
+  document.getElementById("paymentMessage").style.display = "none";
+
+  window.scrollTo(0, 0);
 }
 
-function closePayment(){
-  document.getElementById('payment-page').style.display='none';
-  document.getElementById('main-tabs').style.display='grid';
+function paiementDemo(moyen) {
+  const message = document.getElementById("paymentMessage");
 
-  document.querySelectorAll('.panel').forEach(panel=>{
-    panel.style.display='';
-  });
-
-  document.getElementById('boutique').classList.add('active');
-
-  document.querySelectorAll('.tab').forEach(tab=>{
-    tab.classList.toggle('active',tab.dataset.tab==='boutique');
-  });
+  message.style.display = "block";
+  message.textContent =
+    "Simulation uniquement : " + produitChoisi +
+    " (" + prixChoisi + (estAbonnement ? " €/mois" : " €") +
+    "). Moyen choisi : " + moyen +
+    ". Aucun paiement réel n'a été effectué.";
 }
 
-function paymentDemo(method){
-  document.getElementById('payment-message').textContent=
-    'Démonstration : le paiement par '+method+
-    ' n’est pas encore activé. Aucun argent ne sera prélevé.';
+function fermerPaiement() {
+  document.getElementById("paymentPage").style.display = "none";
+  showSection("boutique");
 }
-
-// INITIALISATION
-
-renderTasks();
-
 </script>
 
 </body>
